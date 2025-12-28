@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>تقرير الإشراف الأمني اليومي | Offline</title>
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar no-print">
+      <div class="brand">
+        <img src="assets/assets/logo.svg" alt="Logo" />
+        <div class="brand-text">
+          <div class="brand-title">هيئة الصحة العامة (وقاية)</div>
+          <div class="brand-sub">إدارة الأمن والسلامة • تقرير الإشراف الأمني اليومي</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btnPrintShell" class="btn btn-ghost">طباعة</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- LOGIN -->
+      <section id="viewLogin" class="card card-wide">
+        <h1 class="h1">تسجيل الدخول</h1>
+        <p class="muted">التطبيق يعمل دون إنترنت. المستخدم الافتراضي (مدير النظام): <b>admin</b> / <b>admin123</b>.</p>
+
+        <div class="grid2">
+          <div>
+            <label class="lbl">اسم المستخدم</label>
+            <input id="loginUser" class="inp" autocomplete="username" />
+          </div>
+          <div>
+            <label class="lbl">كلمة المرور</label>
+            <input id="loginPass" type="password" class="inp" autocomplete="current-password" />
+          </div>
+        </div>
+
+        <div class="row gap wrap">
+          <button id="btnLogin" class="btn btn-primary">دخول</button>
+          <button id="btnResetDemo" class="btn btn-danger">إعادة ضبط البيانات التجريبية</button>
+        </div>
+
+        <div class="hr"></div>
+        <div class="smallnote">
+          <b>ملاحظة:</b> للحفظ المنظم حسب الشهر والوردية (A/B/C) استخدم زر <b>اختيار مجلد الحفظ</b> من لوحة التحكم.
+        </div>
+      </section>
+
+      <!-- APP -->
+      <section id="viewApp" class="hidden">
+        <div class="tabs no-print">
+          <button class="tab active" data-tab="dashboard">لوحة التحكم</button>
+          <button class="tab" data-tab="newreport">تقرير جديد</button>
+          <button class="tab" data-tab="reports">التقارير</button>
+          <button class="tab" data-tab="users" id="tabUsers">المستخدمون</button>
+          <button class="tab" data-tab="settings">الإعدادات</button>
+          <div class="tab-spacer"></div>
+          <div class="whoami" id="whoami"></div>
+          <button id="btnLogout" class="btn btn-ghost">خروج</button>
+        </div>
+
+        <!-- DASHBOARD -->
+        <section class="card" data-view="dashboard">
+          <div class="card-head">
+            <h2 class="h2">نظرة عامة</h2>
+            <div class="row gap wrap">
+              <button id="btnPickFolder" class="btn btn-primary">اختيار مجلد الحفظ</button>
+              <span class="pill" id="folderStatus">لم يتم اختيار مجلد</span>
+            </div>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi">
+              <div class="kpi-title">اليوم</div>
+              <div class="kpi-value" id="kpiToday">0</div>
+              <div class="kpi-sub">تقارير</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-title">هذا الشهر</div>
+              <div class="kpi-value" id="kpiMonth">0</div>
+              <div class="kpi-sub">تقارير</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-title">هذه السنة</div>
+              <div class="kpi-value" id="kpiYear">0</div>
+              <div class="kpi-sub">تقارير</div>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+          <div class="grid2">
+            <div class="card" style="background:rgba(255,255,255,.02)">
+              <h3 class="h2" style="margin:0 0 6px">تصدير سريع</h3>
+              <div class="row gap wrap">
+                <button id="btnExportMonthCSV" class="btn btn-small">CSV (الشهر الحالي)</button>
+                <button id="btnExportMonthXLS" class="btn btn-small">Excel (XLS) (الشهر الحالي)</button>
+                <button id="btnExportYearCSV" class="btn btn-small">CSV (السنة الحالية)</button>
+              </div>
+              <p class="smallnote" style="margin-top:10px">ملفات CSV تحتوي على ترميز UTF‑8 مع BOM لدعم العربية في Excel.</p>
+            </div>
+
+            <div class="card" style="background:rgba(255,255,255,.02)">
+              <h3 class="h2" style="margin:0 0 6px">مساعدة</h3>
+              <ol class="smallnote">
+                <li>اختر مجلد الحفظ مرة واحدة فقط.</li>
+                <li>أنشئ تقرير جديد ثم احفظ.</li>
+                <li>سيتم إنشاء مجلد الشهر تلقائياً، وداخل كل شهر ثلاث مجلدات: Shift_A / Shift_B / Shift_C.</li>
+                <li>لحفظ PDF استخدم زر "طباعة التقرير" ثم "حفظ كـ PDF".</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- NEW REPORT -->
+        <section class="card" data-view="newreport">
+          <div class="card-head">
+            <h2 class="h2">تقرير جديد</h2>
+            <div class="row gap wrap">
+              <button id="btnLoadNow" class="btn btn-small">تعبئة اليوم/الوقت تلقائياً</button>
+              <button id="btnPreview" class="btn btn-small">معاينة</button>
+            </div>
+          </div>
+
+          <div class="grid3">
+            <div>
+              <label class="lbl">اليوم</label>
+              <input id="fDay" class="inp" readonly />
+            </div>
+            <div>
+              <label class="lbl">التاريخ</label>
+              <input id="fDate" type="date" class="inp" />
+            </div>
+            <div>
+              <label class="lbl">الوردية</label>
+              <select id="fShift" class="inp">
+                <option value="A">Shift A (صباحي 6ص – 2م)</option>
+                <option value="B">Shift B (مسائي 2م – 10م)</option>
+                <option value="C">Shift C (ليلي 10م – 6ص)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="section-title">تفتيش الشاحنات عند بوابة الدخول الرئيسية</div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>نوع الحمولة</th>
+                <th>الشركة الموردة</th>
+                <th>وقت الدخول</th>
+                <th>هل توجد أوراق رسمية؟</th>
+                <th>ملاحظات</th>
+              </tr>
+            </thead>
+            <tbody id="truckRows"></tbody>
+          </table>
+
+          <div class="section-title">العهدة</div>
+          <div class="grid2">
+            <div>
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>العهدة</th>
+                    <th>سليم</th>
+                    <th>غير سليم</th>
+                    <th>لا يوجد</th>
+                    <th>ملاحظات</th>
+                  </tr>
+                </thead>
+                <tbody id="custodyRows"></tbody>
+              </table>
+              <label class="lbl">أخرى</label>
+              <input id="fCustodyOther" class="inp" placeholder="........................................" />
+            </div>
+            <div class="card" style="background:rgba(255,255,255,.02)">
+              <div class="smallnote">
+                <b>تنبيه:</b> في حال وجود أي تدخل من جهات أمنية أو وقوع حدث يهدد سلامة الأرواح والممتلكات – يرفع محضر واقعة بصورة عاجلة.
+              </div>
+              <div class="hr"></div>
+              <div class="grid2">
+                <div>
+                  <label class="lbl">مستوى أداء أفراد الحراسات الأمنية</label>
+                  <div class="row gap wrap">
+                    <label><input type="checkbox" id="pCoop"> متعاون</label>
+                    <label><input type="checkbox" id="pDisc"> منضبط</label>
+                    <label><input type="checkbox" id="pGood"> جيد</label>
+                  </div>
+                  <label class="lbl">أخرى</label>
+                  <input id="pOther" class="inp" />
+                </div>
+                <div>
+                  <label class="lbl">الحوادث الأمنية</label>
+                  <div class="row gap wrap">
+                    <label><input type="checkbox" id="iViolence"> عنف / اعتداء</label>
+                    <label><input type="checkbox" id="iThreat"> تهديد أمني</label>
+                    <label><input type="checkbox" id="iOtherChk"> أخرى</label>
+                  </div>
+                  <input id="iOtherTxt" class="inp" placeholder="........................................" />
+                </div>
+              </div>
+              <label class="lbl">الدورية الأمنية تقوم بمهامها الميدانية داخل وخارج المركز</label>
+              <input id="patrolNote" class="inp" placeholder=".........................................../" />
+            </div>
+          </div>
+
+          <div class="section-title">ملاحظات الموقع</div>
+          <div class="grid2">
+            <div>
+              <textarea id="siteNotes" class="inp" placeholder="• ..............................&#10;• ..............................&#10;• .............................."></textarea>
+            </div>
+            <div>
+              <div class="section-title" style="margin-top:0">ملاحظات الحضور</div>
+              <textarea id="attendanceNotes" class="inp" placeholder="• ..............................&#10;• ..............................&#10;• .............................."></textarea>
+            </div>
+          </div>
+
+          <div class="section-title">تحضير أفراد الحراسات الأمنية</div>
+          <div class="grid3">
+            <div>
+              <label class="lbl">العدد الفعلي بالوردية</label>
+              <input id="guardActual" type="number" class="inp" min="0" />
+            </div>
+            <div>
+              <label class="lbl">الحضور</label>
+              <input id="guardPresent" type="number" class="inp" min="0" />
+            </div>
+            <div>
+              <label class="lbl">الراحة</label>
+              <input id="guardRest" type="number" class="inp" min="0" />
+            </div>
+            <div>
+              <label class="lbl">الغياب</label>
+              <input id="guardAbsent" type="number" class="inp" min="0" />
+            </div>
+            <div>
+              <label class="lbl">الانسحاب</label>
+              <input id="guardWithdraw" type="number" class="inp" min="0" />
+            </div>
+            <div></div>
+          </div>
+
+          <div class="section-title">توفير البديل في الحالة الخاصة</div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>اسم البديل</th>
+                <th>التوقيع</th>
+                <th>اعتماد المشرف العام</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input id="subName" class="inp" /></td>
+                <td><input id="subSign" class="inp" /></td>
+                <td><input id="subApprove" class="inp" /></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="section-title">تطبيق إجراءات الدخول</div>
+          <div class="row gap wrap">
+            <label><input type="checkbox" id="eWorkId"> يتم التأكد من بطاقة العمل</label>
+            <label><input type="checkbox" id="eVisitors"> يتم تسجيل الزوار بالسجل المخصص</label>
+            <label><input type="checkbox" id="eVehicle"> تسجيل بيانات المركبة في حال السماح لها بالدخول</label>
+            <label><input type="checkbox" id="eDevices"> التأكد من الأجهزة الشخصية (البتوب- كاميرات- أيباد)</label>
+          </div>
+
+          <div class="hr"></div>
+          <div class="grid3">
+            <div>
+              <label class="lbl">مشرف الوردية</label>
+              <input id="shiftSupervisor" class="inp" />
+            </div>
+            <div>
+              <label class="lbl">التوقيع</label>
+              <input id="shiftSupervisorSign" class="inp" />
+            </div>
+            <div>
+              <label class="lbl">مشرف الأمن</label>
+              <input id="secSupervisor" class="inp" />
+            </div>
+            <div>
+              <label class="lbl">التوقيع</label>
+              <input id="secSupervisorSign" class="inp" />
+            </div>
+            <div>
+              <label class="lbl">إطلاع (إدارة الأمن والسلامة)</label>
+              <input id="secDeptAck" class="inp" />
+            </div>
+            <div></div>
+          </div>
+
+          
+          <div class="section-title">اعتماد / رفض / إعادة (Workflow)</div>
+          <div class="grid2 no-print">
+            <div class="card" style="background:rgba(255,255,255,.02)">
+              <h3 class="h2" style="margin:0 0 6px">توقيع المعتمد</h3>
+              <p class="smallnote" style="margin:0 0 10px">
+                يمكنك رفع صورة توقيع (PNG/JPG) أو التوقيع مباشرة بالماوس/التاتش.
+              </p>
+              <div class="row gap wrap">
+                <input id="approverSigFile" type="file" class="inp" accept="image/*" style="max-width:320px" />
+                <button id="btnOpenCanvas" class="btn btn-small">توقيع مباشر (Canvas)</button>
+                <button id="btnClearSig" class="btn btn-small btn-danger">مسح التوقيع</button>
+              </div>
+              <div class="hr"></div>
+              <div class="smallnote"><b>المعتمد:</b> فيصل بن عبدالعزيز العمار • مشرف عام الأمن</div>
+              <div id="sigPreviewBox" style="margin-top:10px;border:1px dashed rgba(255,255,255,.25);border-radius:12px;padding:10px;display:flex;justify-content:center;align-items:center;min-height:90px">
+                <span class="smallnote">لا يوجد توقيع بعد</span>
+              </div>
+            </div>
+
+            <div class="card" style="background:rgba(255,255,255,.02)">
+              <h3 class="h2" style="margin:0 0 6px">حالة التقرير</h3>
+              <div class="row gap wrap">
+                <span class="pill" id="reportStatusPill">جديد</span>
+                <span class="pill" id="reportLockPill">غير مقفول</span>
+              </div>
+              <div class="hr"></div>
+              <div class="smallnote" id="workflowHint">احفظ التقرير ثم أرسله للاعتماد.</div>
+              <div class="hr"></div>
+              <div class="row gap wrap">
+                <button id="btnSubmitReport" class="btn btn-primary">إرسال للاعتماد</button>
+                <button id="btnApproveReport" class="btn">اعتماد نهائي</button>
+                <button id="btnRejectReport" class="btn btn-danger">رفض (مع السبب)</button>
+                <button id="btnReturnReport" class="btn">إعادة لمشرف الوردية (ملاحظات)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Canvas Modal -->
+          <div id="canvasModal" class="modal hidden no-print" role="dialog" aria-modal="true">
+            <div class="modal-card">
+              <div class="row space-between">
+                <h3 class="h2" style="margin:0">التوقيع المباشر</h3>
+                <button id="btnCloseCanvas" class="btn btn-ghost">إغلاق</button>
+              </div>
+              <div class="hr"></div>
+              <canvas id="sigCanvas" width="720" height="220" style="width:100%;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:#fff"></canvas>
+              <div class="row gap wrap right" style="margin-top:10px">
+                <button id="btnClearCanvas" class="btn btn-danger">مسح</button>
+                <button id="btnSaveCanvas" class="btn btn-primary">حفظ التوقيع</button>
+              </div>
+              <p class="smallnote" style="margin-top:10px">ملاحظة: سيتم حفظ التوقيع داخل التقرير عند الاعتماد.</p>
+            </div>
+          </div>
+
+<div class="row gap wrap right no-print" style="margin-top:14px">
+            <button id="btnSaveReport" class="btn btn-primary">حفظ التقرير</button>
+            <button id="btnPrintReport" class="btn">طباعة التقرير (PDF)</button>
+            <button id="btnSaveWord" class="btn">حفظ Word (.doc)</button>
+          </div>
+        </section>
+
+        <!-- REPORTS -->
+        <section class="card" data-view="reports">
+          <div class="card-head">
+            <h2 class="h2">التقارير</h2>
+            <div class="row gap wrap">
+              <button id="btnRefreshReports" class="btn btn-small">تحديث</button>
+              <button id="btnExportFilteredCSV" class="btn btn-small">تصدير CSV (حسب الفلتر)</button>
+            </div>
+          </div>
+
+          <div class="grid3 no-print">
+            <div>
+              <label class="lbl">من تاريخ</label>
+              <input id="filterFrom" type="date" class="inp" />
+            </div>
+            <div>
+              <label class="lbl">إلى تاريخ</label>
+              <input id="filterTo" type="date" class="inp" />
+            </div>
+            <div>
+              <label class="lbl">الوردية</label>
+              <select id="filterShift" class="inp">
+                <option value="">الكل</option>
+                <option value="A">Shift A</option>
+                <option value="B">Shift B</option>
+                <option value="C">Shift C</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>التاريخ</th>
+                <th>اليوم</th>
+                <th>الوردية</th>
+                <th>مشرف الوردية</th>
+                <th class="no-print">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="reportsTable"></tbody>
+          </table>
+        <div class="hr"></div>
+        <div class="section-title">سجل التدقيق (Audit Log)</div>
+        <div class="smallnote" style="margin-bottom:10px">اختر تقريرًا من جدول التقارير ثم سيتم عرض سجل التدقيق هنا.</div>
+        <div class="card" id="auditPanel" style="background:rgba(255,255,255,.02)">
+          <div class="row space-between wrap">
+            <div class="row gap wrap">
+              <span class="pill" id="auditReportId">—</span>
+              <span class="pill" id="auditReportStatus">—</span>
+            </div>
+            <div class="row gap wrap">
+              <button id="btnExportAuditCsv" class="btn btn-small">تصدير سجل التدقيق CSV</button>
+              <button id="btnClearAuditView" class="btn btn-small btn-danger">مسح العرض</button>
+            </div>
+          </div>
+          <div class="hr"></div>
+          <div style="overflow:auto">
+            <table class="tbl" id="auditTable">
+              <thead>
+                <tr>
+                  <th>الحدث</th>
+                  <th>المستخدم</th>
+                  <th>الدور</th>
+                  <th>التاريخ/الوقت</th>
+                  <th>Device ID</th>
+                  <th>تفاصيل</th>
+                </tr>
+              </thead>
+              <tbody id="auditRows">
+                <tr><td colspan="6" class="muted">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        </section>
+
+        <!-- USERS -->
+        <section class="card" data-view="users">
+          <div class="card-head">
+            <h2 class="h2">إدارة المستخدمين</h2>
+            <div class="pill" id="userPermHint">صلاحيات</div>
+          </div>
+
+          <div class="grid2 no-print">
+            <div>
+              <label class="lbl">اسم المستخدم</label>
+              <input id="uName" class="inp" />
+            </div>
+            <div>
+              <label class="lbl">كلمة المرور</label>
+              <input id="uPass" class="inp" />
+            </div>
+            <div>
+              <label class="lbl">الدور</label>
+              <select id="uRole" class="inp">
+                <option value="system_manager">System Manager (مدير النظام)</option>
+                <option value="department_manager">Department Manager (مدير الإدارة)</option>
+                <option value="section_supervisor">Security Section Supervisor (مشرف القسم)</option>
+                <option value="shift_supervisor">Shift Supervisor (مشرف الوردية)</option>
+                <option value="user">User (مستخدم)</option>
+              </select>
+            </div>
+            <div style="display:flex;align-items:end;gap:10px">
+              <button id="btnAddUser" class="btn btn-primary">إضافة/تحديث</button>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>اسم المستخدم</th>
+                <th>الدور</th>
+                <th class="no-print">حذف</th>
+              </tr>
+            </thead>
+            <tbody id="usersTable"></tbody>
+          </table>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="card" data-view="settings">
+          <h2 class="h2">الإعدادات</h2>
+          <div class="hr"></div>
+          <div class="grid2">
+            <div class="card" style="background:rgba(255,255,255,.02)">
+              <h3 class="h2" style="margin:0 0 6px">إعدادات الحفظ</h3>
+              <p class="smallnote">مجلد الحفظ مطلوب لحفظ ملفات الشهر (Shift_A/B/C). إذا لم يكن المتصفح يدعم File System Access API، سيتم الحفظ محلياً داخل المتصفح فقط.</p>
+              <div class="row gap wrap">
+                <button id="btnPickFolder2" class="btn btn-primary">اختيار مجلد الحفظ</button>
+                <button id="btnClearFolder" class="btn btn-danger">إلغاء ربط المجلد</button>
+              </div>
+            </div>
+            <div class="card" style="background:rgba(255,255,255,.02)">
+              <h3 class="h2" style="margin:0 0 6px">النسخ الاحتياطي</h3>
+              <p class="smallnote">تصدير/استيراد قاعدة البيانات (JSON) لنقلها بين الأجهزة.</p>
+              <div class="row gap wrap">
+                <button id="btnBackup" class="btn">تصدير Backup</button>
+                <input id="restoreFile" type="file" class="inp" accept=".json" />
+                <button id="btnRestore" class="btn btn-primary">استيراد Backup</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PREVIEW (PRINTABLE) -->
+        <section class="card hidden" id="viewPreview">
+          <div class="row space-between no-print" style="margin-bottom:10px">
+            <h2 class="h2">معاينة التقرير</h2>
+            <div class="row gap wrap">
+              <button id="btnClosePreview" class="btn btn-ghost">إغلاق</button>
+              <button id="btnPrintPreview" class="btn btn-primary">طباعة / حفظ PDF</button>
+            </div>
+          </div>
+          <div id="previewArea"></div>
+        </section>
+      </section>
+
+      <div class="toast" id="toast"></div>
+    </main>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
